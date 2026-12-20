@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Шесть заметок о том, что я разобрал за ноябрь: сети, протоколы и защита данных.">
+  <title>Итоги ноября</title>
+  <style>
+    :root{color-scheme:light;--paper:#edf0e9;--ink:#172620;--muted:#43564d;--rule:#9daaa0;--accent:#8d301c;--panel:#172c24;--light:#eff4e9;--diagram:#b9dfa8}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.58 system-ui,sans-serif}
+    .sheet{width:min(calc(100% - 3.5rem),66rem);margin-inline:auto}
+    .top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1.35rem 0 .75rem;border-bottom:1px solid var(--ink)}
+    .meta,.section{font:.875rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.085em}
+    .meta a{color:inherit;text-underline-offset:.22em}
+    .hero{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(1.25rem,5vw,4.5rem);padding:clamp(2rem,7vw,5.75rem) 0 2.8rem;align-items:center}
+    h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.05;margin:0}
+    h1{font-size:clamp(3.35rem,8vw,7.2rem);letter-spacing:-.075em}
+    .intro{color:var(--muted);max-width:38ch;margin:1.4rem 0 0}
+    figure{margin:0;min-width:0}
+    svg{width:100%;height:auto;display:block}
+    .plate{background:var(--panel);padding:clamp(.65rem,2vw,1.3rem)}
+    figcaption{font-size:.875rem;color:var(--muted);margin-top:.55rem}
+    .entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:baseline;gap:.65rem 2.75rem;border-top:1px solid var(--rule);padding:1.05rem 0 1.2rem}
+    .entries{margin-top:.8rem;margin-bottom:clamp(2.5rem,7vw,5rem)}
+    .section{color:var(--accent);margin-bottom:.55rem}
+    .entry h3{font-size:clamp(1.55rem,3.7vw,2.4rem);letter-spacing:-.032em}
+    .entry p{margin:0;max-width:62ch}
+    .closing{background:var(--panel);color:var(--light);padding:clamp(1.35rem,4.5vw,3rem);display:grid;grid-template-columns:1.25fr 1fr;gap:2rem;align-items:center}
+    .closing h2{font-size:clamp(2rem,5vw,3.65rem);letter-spacing:-.045em}
+    .closing p{margin:.8rem 0 0;max-width:52ch}
+    .closing .section{color:var(--diagram);margin:0 0 .65rem}
+    .foot{margin:1rem 0 2.1rem;display:flex;justify-content:space-between;gap:1rem;color:var(--muted);font-size:.875rem}
+    .foot a{color:inherit;text-underline-offset:.2em}
+    :focus-visible{outline:2px solid currentColor;outline-offset:4px}
+    @media(max-width:46rem){
+      .sheet{width:calc(100% - 2.25rem)}
+      .hero,.entry,.closing{grid-template-columns:1fr}
+      .hero{padding-block:2.6rem 2rem;gap:1.55rem}
+      .hero figure{max-width:27rem}
+      .entry{padding-block:1.12rem 1.23rem}
+      .closing{gap:1.3rem}
+      .closing figure{max-width:23rem}
+    }
+    @media(max-width:23rem){.top{gap:.5rem}.meta{letter-spacing:.03em}.foot{flex-wrap:wrap}}
+  </style>
+</head>
+<body id="top">
+<div class="sheet">
+  <header class="top">
+    <span class="meta">Учебные заметки</span>
+    <a class="meta" href="#notes">Чему научился</a>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="main-title">
+      <div>
+        <h1 id="main-title">Итоги<br>ноября</h1>
+        <p class="intro">В ноябре я разбирался, что происходит после того, как открываешь сайт, и как данные защищаются по дороге. Вот шесть вещей, которые я теперь могу объяснить своими словами.</p>
+      </div>
+      <figure>
+        <div class="plate">
+          <svg viewBox="0 0 375 230" role="img" aria-labelledby="network-label">
+            <title id="network-label">Схема HTTPS: браузер и сервер связываются по защищённому соединению</title>
+            <g stroke="#b9dfa8" stroke-width="1" opacity=".23">
+              <path d="M25 42H350M25 73H350M25 104H350M25 135H350M25 166H350M25 197H350M25 42V197M90 42V197M155 42V197M220 42V197M285 42V197M350 42V197"/>
+            </g>
+            <g fill="#172c24" stroke="#b9dfa8" stroke-width="2">
+              <rect x="34" y="82" width="70" height="48" rx="3"/><path d="M51 139H87M69 130V139"/>
+              <rect x="270" y="79" width="70" height="18" rx="2"/><rect x="270" y="104" width="70" height="18" rx="2"/><rect x="270" y="129" width="70" height="18" rx="2"/>
+              <path d="M104 108H270"/>
+              <rect x="156" y="93" width="63" height="31" rx="2"/>
+            </g>
+            <g fill="#b9dfa8"><circle cx="280" cy="88" r="2"/><circle cx="280" cy="113" r="2"/><circle cx="280" cy="138" r="2"/></g>
+            <g fill="#eff4e9" font-family="monospace" font-size="15" text-anchor="middle">
+              <text x="188" y="114">HTTPS</text><text x="69" y="174">Браузер</text><text x="305" y="174">Сервер</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption>Что меня заинтересовало: путь запроса от браузера до сервера.</figcaption>
+      </figure>
+    </section>
+
+    <section id="notes" aria-labelledby="notes-title">
+      <h2 class="section" id="notes-title">Чему научился</h2>
+      <div class="entries">
+        <article class="entry"><h3>Семь уровней OSI</h3><p>Разобрался, зачем сеть делят на уровни. Теперь могу на примере открытия сайта объяснить разницу между передачей сигнала, доставкой пакета и работой самого приложения.</p></article>
+        <article class="entry"><h3>Стек TCP/IP</h3><p>Раньше я путал, за что отвечают IP и TCP. Теперь понимаю: IP помогает доставить пакет по адресу, а TCP следит, чтобы данные дошли в нужном порядке.</p></article>
+        <article class="entry"><h3>HTTPS и XHTTP</h3><p>Понял, что HTTPS защищает обмен между браузером и сайтом. Отдельно разобрался, что XHTTP в Xray называется транспортом и по назначению это не то же самое, что HTTPS.</p></article>
+        <article class="entry"><h3>QUIC и HTTP/3</h3><p>Узнал, что QUIC работает поверх UDP, но сам обеспечивает надёжную доставку данных в потоках. Теперь не путаю QUIC, который отвечает за транспорт, с HTTP/3, который на нём работает.</p></article>
+        <article class="entry"><h3>Обфускация бинарников</h3><p>Узнал, что обфускация затрудняет чтение скомпилированной программы, не меняя её обычное поведение. При этом она не шифрует данные и не гарантирует, что программу нельзя разобрать.</p></article>
+        <article class="entry"><h3>Шифрование данных</h3><p>Разобрал разницу между шифрованием с общим секретным ключом и шифрованием с парой ключей. Понял, почему важно не только зашифровать данные, но и не раскрыть секретный ключ.</p></article>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <div>
+        <p class="section">Самое сложное</p>
+        <h2 id="closing-title">Разобраться с QUIC</h2>
+        <p>Поначалу я не понимал, как передача может быть надёжной, если UDP сам по себе доставку не гарантирует. Стало понятнее, когда я разделил их роли: UDP передаёт датаграммы, а за потоки и повторную передачу данных отвечает QUIC.</p>
+      </div>
+      <figure>
+        <svg viewBox="0 0 338 180" role="img" aria-labelledby="stack-label">
+          <title id="stack-label">Стек HTTP/3, QUIC и UDP</title>
+          <g stroke="#b9dfa8" stroke-width="1.5" fill="#172c24">
+            <rect x="18" y="16" width="302" height="40"/>
+            <rect x="18" y="70" width="302" height="40" fill="#b9dfa8"/>
+            <rect x="18" y="124" width="302" height="40"/>
+          </g>
+          <g font-family="monospace" font-size="16" fill="#eff4e9">
+            <text x="34" y="42">HTTP/3</text><text x="172" y="42">Запросы</text>
+            <text x="34" y="96" fill="#172c24">QUIC</text><text x="172" y="96" fill="#172c24">Потоки</text>
+            <text x="34" y="150">UDP</text><text x="172" y="150">Датаграммы</text>
+          </g>
+        </svg>
+      </figure>
+    </section>
+  </main>
+  <footer class="foot">
+    <span>Ноябрь · Сети и защита данных</span>
+    <a href="#top">Наверх</a>
+  </footer>
+</div>
+</body>
+</html>
